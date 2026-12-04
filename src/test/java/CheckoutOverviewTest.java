@@ -247,8 +247,7 @@ public class CheckoutOverviewTest {
     // TC_OVER_024: footer link opens in new tab
     @Test
     public void TC_OVER_024_verifyFooterLink() throws InterruptedException {
-        WebElement link = driver.findElement(By.xpath("//a[contains(@href,'twitter') or contains(@href,'x.com')]"));
-        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", link);
+        driver.findElement(By.className("social_twitter")).click();
         Thread.sleep(2000);
         Assert.assertEquals(driver.getWindowHandles().size(), 2);
     }
