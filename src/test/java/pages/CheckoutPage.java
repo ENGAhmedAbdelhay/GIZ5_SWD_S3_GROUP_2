@@ -2,7 +2,6 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
@@ -22,19 +21,20 @@ public class CheckoutPage {
     By loginButton = By.id("login-button");
     By backpackAddBtn = By.id("add-to-cart-sauce-labs-backpack");
     By bikeLightAddBtn = By.id("add-to-cart-sauce-labs-bike-light");
-    By cartLink = By.className("shopping_cart_link");
+    By cartLink = By.cssSelector("[data-test='shopping-cart-link']");
     By checkoutButton = By.id("checkout");
     By firstNameField = By.id("first-name");
     By lastNameField = By.id("last-name");
     By postalCodeField = By.id("postal-code");
     By continueButton = By.id("continue");
-    By itemTotalLabel = By.className("summary_subtotal_label");
-    By taxLabel = By.className("summary_tax_label");
-    By totalLabel = By.className("summary_total_label");
-    By paymentInfoLabel = By.className("summary_value_label");
+    By itemTotalLabel = By.cssSelector("[data-test='subtotal-label']");
+    By taxLabel = By.cssSelector("[data-test='tax-label']");
+    By totalLabel = By.cssSelector("[data-test='total-label']");
+    By paymentInfoLabel = By.cssSelector("[data-test='payment-info-value']");
+    By shippingInfoLabel = By.cssSelector("[data-test='shipping-info-value']");
     By finishButton = By.id("finish");
     By cancelButton = By.id("cancel");
-    By titleLabel = By.className("title");
+    By titleLabel = By.cssSelector("[data-test='title']");
 
     private void click(By locator) {
         wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
@@ -45,7 +45,6 @@ public class CheckoutPage {
     }
 
     public void goToCheckoutOverview() {
-        driver.get("https://www.saucedemo.com/");
         type(userNameField, "standard_user");
         type(passwordField, "secret_sauce");
         click(loginButton);
@@ -60,23 +59,26 @@ public class CheckoutPage {
     }
 
     public String getItemTotal() {
-        return driver.findElement(itemTotalLabel).getText().replace("Item total: ", "");
+        String text = wait.until(ExpectedConditions.visibilityOfElementLocated(itemTotalLabel)).getText();
+        return text.replace("Item total: ", "");
     }
 
     public String getTax() {
-        return driver.findElement(taxLabel).getText().replace("Tax: ", "");
+        String text = wait.until(ExpectedConditions.visibilityOfElementLocated(taxLabel)).getText();
+        return text.replace("Tax: ", "");
     }
 
     public String getGrandTotal() {
-        return driver.findElement(totalLabel).getText().replace("Total: ", "");
+        String text = wait.until(ExpectedConditions.visibilityOfElementLocated(totalLabel)).getText();
+        return text.replace("Total: ", "");
     }
 
     public String getPaymentInfo() {
-        return driver.findElement(paymentInfoLabel).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(paymentInfoLabel)).getText();
     }
 
     public String getShippingInfo() {
-        return driver.findElements(paymentInfoLabel).get(1).getText();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(shippingInfoLabel)).getText();
     }
 
     public void clickFinish() {
