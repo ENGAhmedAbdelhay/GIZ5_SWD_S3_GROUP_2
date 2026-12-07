@@ -119,10 +119,6 @@ public class LoginSteps {
         Assert.assertEquals(currentUrl, "https://www.saucedemo.com/");
     }
 
-    @Then("user should be redirected to the login page on next action")
-    public void userShouldBeRedirectedToTheLoginPageOnNextAction() {
-        Assert.assertTrue(loginPage.isOnInventoryPage());
-    }
 
     @Then("user should eventually be redirected to the inventory page")
     public void userShouldEventuallyBeRedirectedToTheInventoryPage() {
