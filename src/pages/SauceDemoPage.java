@@ -13,4 +13,8 @@ public class SauceDemoPage {
         return new LoginPage(driver);
     }
 
+    public LogoutPage goToLogoutPage(){
+        return new LogoutPage(driver);
+    }
+
 }
